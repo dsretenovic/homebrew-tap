@@ -1,28 +1,28 @@
 # homebrew-tap
 
-Homebrew formulae for the command-line tools [leduftw](https://github.com/leduftw)
+Homebrew formulae for the command-line tools [dsretenovic](https://github.com/dsretenovic)
 publishes. Every tool in [`Formula/`](Formula/) installs the same way.
 
 ## Install
 
 ```sh
-brew install leduftw/tap/<name>
+brew install dsretenovic/tap/<name>
 ```
 
 `<name>` is the tool's name, which is also its formula's file name in
 `Formula/`. To read about a tool before installing it:
 
 ```sh
-brew info leduftw/tap/<name>
+brew info dsretenovic/tap/<name>
 ```
 
 ## Update
 
 ```sh
-brew upgrade leduftw/tap/<name>
+brew upgrade dsretenovic/tap/<name>
 ```
 
-A tool released through [leduftw/playbook](https://github.com/leduftw/playbook)
+A tool released through [dsretenovic/playbook](https://github.com/dsretenovic/playbook)
 can also update itself with `<name> update`, which runs that same command when
 Homebrew installed it.
 
