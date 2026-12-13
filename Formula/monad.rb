@@ -1,28 +1,28 @@
 class Monad < Formula
   desc "Watches what your machine is playing and logs it as a timeline"
   homepage "https://github.com/dsretenovic/monad"
-  version "2.2.4"
+  version "2.2.5"
   license "MIT"
 
   on_macos do
     depends_on macos: :sonoma
     if Hardware::CPU.arm?
-      url "https://github.com/dsretenovic/monad/releases/download/v2.2.4/monad-macos-arm64.zip"
-      sha256 "a1343e7c19965684139548444c6583e54b818db9b5f7ba2547e78f7e6304177d"
+      url "https://github.com/dsretenovic/monad/releases/download/v2.2.5/monad-macos-arm64.zip"
+      sha256 "21588cc2c016b5fdf059694992089eff8e0b6410e8f75a40cb811886513e92e6"
     else
-      url "https://github.com/dsretenovic/monad/releases/download/v2.2.4/monad-macos-x64.zip"
-      sha256 "88f73883a6a2e319b95929961289e998d6ad2152fe2e354a20ac57e302aa5e50"
+      url "https://github.com/dsretenovic/monad/releases/download/v2.2.5/monad-macos-x64.zip"
+      sha256 "e74c8289fea52cabbe261f55e252c0becab2e1afb15670ca09a85689d7f2982a"
     end
   end
 
   on_linux do
     depends_on "pulseaudio"
     if Hardware::CPU.arm?
-      url "https://github.com/dsretenovic/monad/releases/download/v2.2.4/monad-linux-arm64.tar.gz"
-      sha256 "99569d3f9067bb0575828e1713cc48a88a4f29a412f62714f88fba8258a8219c"
+      url "https://github.com/dsretenovic/monad/releases/download/v2.2.5/monad-linux-arm64.tar.gz"
+      sha256 "e5afb37975ff018dd646f24ef3690075e8ed24da566cc32659dab702f50e1073"
     else
-      url "https://github.com/dsretenovic/monad/releases/download/v2.2.4/monad-linux-x64.tar.gz"
-      sha256 "48e161847642ff3fb00c19e7266b14e47e9caf006585706bd097d9449c3ffbdf"
+      url "https://github.com/dsretenovic/monad/releases/download/v2.2.5/monad-linux-x64.tar.gz"
+      sha256 "6aef471ef52734d2275bcaadb578772a20298bcbeb153cb059ce2d5ebae3ca10"
     end
   end
 
