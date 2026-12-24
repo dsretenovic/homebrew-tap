@@ -1,26 +1,26 @@
 class Brainfuck < Formula
   desc "Brainfuck interpreter written in Rust"
   homepage "https://github.com/dsretenovic/brainfuck"
-  version "1.0.0"
+  version "1.0.1"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/dsretenovic/brainfuck/releases/download/v1.0.0/brainfuck-macos-arm64.zip"
-      sha256 "414a2fb3ee0829a765fff9a9692bde3ca61d84ae6519579b751fa0656c7164bb"
+      url "https://github.com/dsretenovic/brainfuck/releases/download/v1.0.1/brainfuck-macos-arm64.zip"
+      sha256 "662ed3685a7af8d944d7c7a010888547639f9c747447a52a544f19eb77de8d41"
     else
-      url "https://github.com/dsretenovic/brainfuck/releases/download/v1.0.0/brainfuck-macos-x64.zip"
-      sha256 "81cc0846f592dbcc4a5499adfeaa8de7a13853202437ad42c73688a493c8ca3b"
+      url "https://github.com/dsretenovic/brainfuck/releases/download/v1.0.1/brainfuck-macos-x64.zip"
+      sha256 "b500a3640ba90825d8648c09b5ea9a54c136dc0b5607e126bb348c9452989637"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/dsretenovic/brainfuck/releases/download/v1.0.0/brainfuck-linux-arm64.tar.gz"
-      sha256 "ddabf6379483a77d419f7a6386fef04493cea654b6a444f03c461ce198466939"
+      url "https://github.com/dsretenovic/brainfuck/releases/download/v1.0.1/brainfuck-linux-arm64.tar.gz"
+      sha256 "0232aff1030293a94f3a0140c0f0b5ac58664f5e9b280a7d84efef5fbfac2c1f"
     else
-      url "https://github.com/dsretenovic/brainfuck/releases/download/v1.0.0/brainfuck-linux-x64.tar.gz"
-      sha256 "b526f61d94f98d4948dc9170ea9b71e6f0e93c401418234d7a78c703daa51bc7"
+      url "https://github.com/dsretenovic/brainfuck/releases/download/v1.0.1/brainfuck-linux-x64.tar.gz"
+      sha256 "9eef608e569d7264f1f4a08ba094e4238212b2ecb755a622c261195cc2a9a883"
     end
   end
 
