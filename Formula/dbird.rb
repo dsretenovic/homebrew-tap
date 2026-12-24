@@ -1,26 +1,26 @@
 class Dbird < Formula
   desc "Fully playable terminal recreation of the classic Flappy Bird game"
   homepage "https://github.com/dsretenovic/dbird"
-  version "1.5.1"
+  version "1.5.2"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/dsretenovic/dbird/releases/download/v1.5.1/dbird-macos-arm64.zip"
-      sha256 "a238b6cc23b6191767024f9c6564e7409ad5b4d53ccec9773e2ad78927357f20"
+      url "https://github.com/dsretenovic/dbird/releases/download/v1.5.2/dbird-macos-arm64.zip"
+      sha256 "4750a88614b90008aa2389f5911a796afe31db8bf15d4b79150ce164f2c0bd30"
     else
-      url "https://github.com/dsretenovic/dbird/releases/download/v1.5.1/dbird-macos-x64.zip"
-      sha256 "21a13a42bc41853a7d4d50e6c5c85f683e25a88a7f674fe09bafc1c7eb6a7f71"
+      url "https://github.com/dsretenovic/dbird/releases/download/v1.5.2/dbird-macos-x64.zip"
+      sha256 "49eef3a170b6e620dca08cfbcd5d27f1458b06a6c5eef7f662437bda69f3d18a"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/dsretenovic/dbird/releases/download/v1.5.1/dbird-linux-arm64.tar.gz"
-      sha256 "2837996abedd9cbe0807f80d48436af01db6400a10475c6634fdbee847a33a3e"
+      url "https://github.com/dsretenovic/dbird/releases/download/v1.5.2/dbird-linux-arm64.tar.gz"
+      sha256 "802a868339286ff27632f43e6bf17d07ec7b38a0f1faee0564d6477b69afd3e1"
     else
-      url "https://github.com/dsretenovic/dbird/releases/download/v1.5.1/dbird-linux-x64.tar.gz"
-      sha256 "422152c1e08dbfea17d38b21b4d7330903d58e8bbb0c69689e8d47f3a8c550a4"
+      url "https://github.com/dsretenovic/dbird/releases/download/v1.5.2/dbird-linux-x64.tar.gz"
+      sha256 "292c46e15333660fb16147217206e0b7bd5541fb616124df1b0f16f6dcac57d3"
     end
   end
 
