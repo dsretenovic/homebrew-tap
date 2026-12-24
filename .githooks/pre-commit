@@ -1,0 +1,60 @@
+#!/bin/sh
+# Keep the staged copies of AGENTS.md and CLAUDE.md in sync.
+# Activate per clone with: git config core.hooksPath .githooks
+
+set -eu
+
+agents=AGENTS.md
+claude=CLAUDE.md
+changed=$(git diff --cached --no-renames --name-only -- "$agents" "$claude")
+[ -n "$changed" ] || exit 0
+
+agents_entry=$(git ls-files --format='%(objectmode),%(objectname)' -- "$agents")
+claude_entry=$(git ls-files --format='%(objectmode),%(objectname)' -- "$claude")
+[ "$agents_entry" != "$claude_entry" ] || exit 0
+
+case "$changed" in
+  "$agents")
+    source_entry=$agents_entry
+    target=$claude
+    target_entry=$claude_entry
+    ;;
+  "$claude")
+    source_entry=$claude_entry
+    target=$agents
+    target_entry=$agents_entry
+    ;;
+  *)
+    echo "pre-commit: AGENTS.md and CLAUDE.md were both edited and their staged versions differ." >&2
+    echo "  Stage matching versions of both files." >&2
+    exit 1
+    ;;
+esac
+
+if [ -z "$source_entry" ]; then
+  echo "pre-commit: Stage removal of both instruction files or restore the removed file." >&2
+  exit 1
+fi
+
+# Path-limited commits use a separate index. Hook edits to it would leave the
+# normal index stale, so these commits must include matching files themselves.
+case "${GIT_INDEX_FILE-}" in
+  */next-index-*.lock)
+    echo "pre-commit: Stage matching instruction files or commit without file paths." >&2
+    exit 1
+    ;;
+esac
+
+refresh_target=false
+if [ -n "$target_entry" ]; then
+  if git diff-files --quiet -- "$target"; then
+    refresh_target=true
+  fi
+elif [ ! -e "$target" ] && [ ! -L "$target" ]; then
+  refresh_target=true
+fi
+
+git update-index --add --cacheinfo "$source_entry,$target"
+if [ "$refresh_target" = true ]; then
+  git checkout-index --force -- "$target"
+fi
